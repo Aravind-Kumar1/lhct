@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { Reveal } from "@/components/reveal";
@@ -20,6 +20,7 @@ export function GalleryGrid() {
   const [selectedCategory, setSelectedCategory] =
     useState<CategoryFilter>("all");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
 
   const visiblePhotos =
     selectedCategory === "all"
@@ -44,6 +45,22 @@ export function GalleryGrid() {
       prev === null ? null : (prev + 1) % visiblePhotos.length
     );
   }, [visiblePhotos.length]);
+
+  const handleLightboxTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleLightboxTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    const start = touchStartX.current;
+    const end = e.changedTouches[0]?.clientX ?? null;
+    touchStartX.current = null;
+    if (start === null || end === null) return;
+    const delta = start - end;
+    if (Math.abs(delta) > 40) {
+      if (delta > 0) showNext();
+      else showPrev();
+    }
+  };
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -96,32 +113,32 @@ export function GalleryGrid() {
         })}
       </div>
 
-      {/* Editorial Photo Grid */}
-      <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Editorial Photo Grid (2-col on mobile, 3-col on desktop) */}
+      <div className="grid grid-cols-2 items-stretch gap-3 sm:gap-5 lg:grid-cols-3">
         {visiblePhotos.map((photo, index) => (
-          <Reveal key={photo.id} delayMs={(index % 6) * 50} className="h-full">
+          <Reveal key={photo.id} delayMs={(index % 6) * 45} className="h-full">
             <button
               type="button"
               onClick={() => setLightboxIndex(index)}
-              className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-border-pure bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-brand/30 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-emerald-brand"
+              className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-border-pure bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-brand/30 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-emerald-brand sm:rounded-3xl"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-sage-mist">
                 <Image
                   src={photo.src}
                   alt={photo.alt}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
                   className="photo-grade object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
-                <span className="absolute right-3.5 top-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-emerald-deep opacity-0 shadow-sm transition-opacity duration-300 group-hover:opacity-100">
+                <span className="absolute right-2.5 top-2.5 hidden h-8 w-8 items-center justify-center rounded-full bg-white/95 text-emerald-deep opacity-0 shadow-sm transition-opacity duration-300 group-hover:opacity-100 sm:inline-flex sm:right-3.5 sm:top-3.5 sm:h-9 sm:w-9">
                   <Expand className="h-4 w-4" />
                 </span>
-                <span className="absolute left-3.5 top-3.5 rounded-full bg-white/95 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-brand shadow-2xs backdrop-blur-sm">
+                <span className="absolute left-2.5 top-2.5 rounded-full bg-white/95 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-brand shadow-2xs backdrop-blur-sm sm:left-3.5 sm:top-3.5 sm:px-3 sm:py-1 sm:text-[10px]">
                   {photo.categoryLabel}
                 </span>
               </div>
-              <div className="p-4">
-                <p className="text-sm font-medium leading-snug text-emerald-deep">
+              <div className="p-3 sm:p-4">
+                <p className="line-clamp-2 text-xs font-medium leading-snug text-emerald-deep sm:text-sm">
                   {photo.caption}
                 </p>
               </div>
@@ -158,7 +175,11 @@ export function GalleryGrid() {
               </button>
             </div>
 
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-sage-mist sm:aspect-[16/10]">
+            <div
+              className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-sage-mist sm:aspect-[16/10] touch-pan-y"
+              onTouchStart={handleLightboxTouchStart}
+              onTouchEnd={handleLightboxTouchEnd}
+            >
               <Image
                 src={activePhoto.src}
                 alt={activePhoto.alt}

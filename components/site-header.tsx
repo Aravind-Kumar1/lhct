@@ -100,9 +100,18 @@ export function SiteHeader() {
       </div>
 
       {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="border-t border-border-pure bg-white px-4 py-4 md:hidden animate-hero-in">
-          <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
+      <div
+        className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-300 ease-out md:hidden ${
+          mobileOpen
+            ? "grid-rows-[1fr] opacity-100 border-t border-border-pure"
+            : "grid-rows-[0fr] opacity-0 pointer-events-none"
+        }`}
+      >
+        <div className="min-h-0 bg-white">
+          <nav
+            className="flex flex-col gap-1 px-4 py-4"
+            aria-label="Mobile Navigation"
+          >
             {NAV_LINKS.map((link) => {
               const active = isActive(link.href);
               return (
@@ -112,7 +121,7 @@ export function SiteHeader() {
                   onClick={() => setMobileOpen(false)}
                   className={`rounded-2xl px-4 py-3 text-sm font-semibold transition ${
                     active
-                      ? "bg-sage-mist text-emerald-deep"
+                      ? "bg-sage-mist text-emerald-deep ring-1 ring-sage-tint"
                       : "text-slate-700 hover:bg-sage-mist/60"
                   }`}
                 >
@@ -120,17 +129,27 @@ export function SiteHeader() {
                 </Link>
               );
             })}
-            <Link
-              href="/donate"
-              onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-brand px-4 py-3 text-sm font-semibold text-white shadow-sm"
-            >
-              <Heart className="h-4 w-4 fill-coral text-coral" />
-              <span>Donate &amp; Get Involved</span>
-            </Link>
+
+            <div className="mt-2 grid grid-cols-2 gap-2.5 pt-2 border-t border-border-pure">
+              <a
+                href={TRUST_INFO.phones[1].href}
+                className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-border-pure bg-sage-mist/60 px-3 py-3 text-xs font-semibold text-emerald-deep"
+              >
+                <Phone className="h-3.5 w-3.5 text-emerald-brand" />
+                <span>Call Office</span>
+              </a>
+              <Link
+                href="/donate"
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-emerald-brand px-3 py-3 text-xs font-semibold text-white shadow-sm"
+              >
+                <Heart className="h-3.5 w-3.5 fill-coral text-coral" />
+                <span>Donate Now</span>
+              </Link>
+            </div>
           </nav>
         </div>
-      )}
+      </div>
     </header>
   );
 }

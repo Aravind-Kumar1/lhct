@@ -99,8 +99,8 @@ export default function AboutPage() {
       />
 
       {/* 1. 3-Photo Story Strip */}
-      <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
-        <div className="grid gap-4 sm:grid-cols-3">
+      <section className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-14 lg:px-8">
+        <div className="grid gap-3.5 sm:grid-cols-3 sm:gap-4">
           {STORY_PHOTOS.map((photo, idx) => (
             <Reveal key={photo.src} delayMs={idx * 90}>
               <div className="group relative aspect-[16/10] overflow-hidden rounded-3xl border border-border-pure bg-sage-mist shadow-sm">
@@ -123,8 +123,8 @@ export default function AboutPage() {
       </section>
 
       {/* 2. Flipped Leadership & Story Split (Story Left, Founder Portrait Right) */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid items-stretch gap-8 lg:grid-cols-12">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
+        <div className="grid items-stretch gap-6 sm:gap-8 lg:grid-cols-12">
           {/* Left: Who We Are & Mission */}
           <div className="lg:col-span-7">
             <Reveal className="h-full">
@@ -219,18 +219,18 @@ export default function AboutPage() {
       </section>
 
       {/* 3. Horizontal Milestones Track */}
-      <section className="border-t border-border-pure bg-sage-mist/50 py-16">
+      <section className="border-t border-border-pure bg-sage-mist/50 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-brand">
               Milestones
             </p>
-            <h2 className="mt-2 font-serif-display text-3xl font-bold text-emerald-deep">
+            <h2 className="mt-2 font-serif-display text-2xl font-bold text-emerald-deep sm:text-3xl">
               Our Journey of Service
             </h2>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {MILESTONES.map((item, idx) => (
               <Reveal key={item.year} delayMs={idx * 80} className="h-full">
                 <div className="h-full rounded-3xl border border-border-pure bg-white p-6 shadow-2xs transition hover:-translate-y-1 hover:shadow-md">
@@ -251,17 +251,17 @@ export default function AboutPage() {
       </section>
 
       {/* 4. Core Values */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="text-center">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-brand">
             What Guides Us
           </p>
-          <h2 className="mt-2 font-serif-display text-3xl font-bold text-emerald-deep">
+          <h2 className="mt-2 font-serif-display text-2xl font-bold text-emerald-deep sm:text-3xl">
             Our Core Values
           </h2>
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {CORE_VALUES.map((val, idx) => {
             const Icon = val.icon;
             return (

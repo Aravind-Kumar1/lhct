@@ -6,8 +6,8 @@ import { TRUST_INFO } from "@/lib/trust-data";
 export function SiteFooter() {
   return (
     <footer className="mt-auto bg-emerald-deep text-white">
-      <div className="mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
+      <div className="mx-auto max-w-7xl px-4 pb-8 pt-12 sm:px-6 sm:pb-10 sm:pt-16 lg:px-8">
+        <div className="grid gap-8 sm:gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-12">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
             <BrandLogo variant="dark" size="md" />
@@ -26,7 +26,7 @@ export function SiteFooter() {
             <h3 className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-sage-tint/80">
               Explore
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm sm:grid-cols-1">
               {[
                 { href: "/", label: "Home" },
                 { href: "/about", label: "About Us" },
@@ -116,7 +116,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/12 pt-8 text-xs text-white/65 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/12 pt-6 text-center text-xs text-white/65 sm:mt-12 sm:flex-row sm:pt-8 sm:text-left">
           <p>
             &copy; 2026 {TRUST_INFO.name}. All rights reserved.
           </p>

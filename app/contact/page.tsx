@@ -26,9 +26,9 @@ export default function ContactPage() {
         breadcrumb="Contact"
       />
 
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 space-y-10">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 space-y-8 sm:space-y-10">
         {/* 1. Top 3 Horizontal Quick-Contact Cards (Equal Height) */}
-        <div className="grid items-stretch gap-5 md:grid-cols-3">
+        <div className="grid items-stretch gap-4 sm:gap-5 md:grid-cols-3">
           <Reveal delayMs={0} className="h-full">
             <div className="flex h-full flex-col justify-between rounded-3xl border border-border-pure bg-white p-6 shadow-2xs transition hover:-translate-y-0.5 hover:shadow-md">
               <div>

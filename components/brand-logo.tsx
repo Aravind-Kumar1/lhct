@@ -14,13 +14,13 @@ export function BrandLogo({
 }: BrandLogoProps) {
   const iconSizes = {
     sm: "h-9 w-9",
-    md: "h-11 w-11",
-    lg: "h-14 w-14",
+    md: "h-9 w-9 sm:h-11 sm:w-11",
+    lg: "h-12 w-12 sm:h-14 sm:w-14",
   };
 
   const titleClasses = {
     sm: "text-base sm:text-lg",
-    md: "text-lg sm:text-xl",
+    md: "text-base sm:text-xl",
     lg: "text-xl sm:text-2xl",
   };
 

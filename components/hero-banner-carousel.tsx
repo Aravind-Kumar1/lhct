@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type TouchEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -20,7 +20,6 @@ const BANNER_SLIDES = [
     tag: "Milestone • 09 Mar 2025",
     title: "Orphanage Grand Opening in Film Nagar",
     href: "/about",
-    // Trim the baked-in top text strip cleanly so only our crisp overlay badge & title appear
     imageClass: "object-bottom scale-[1.12] origin-bottom",
   },
   {
@@ -44,6 +43,7 @@ const BANNER_SLIDES = [
 export function HeroBannerCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     if (paused) return;
@@ -63,11 +63,31 @@ export function HeroBannerCarousel() {
     setActiveIndex((prev) => (prev + 1) % BANNER_SLIDES.length);
   };
 
+  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+    setPaused(true);
+  };
+
+  const handleTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    const start = touchStartX.current;
+    const end = e.changedTouches[0]?.clientX ?? null;
+    touchStartX.current = null;
+    setPaused(false);
+    if (start === null || end === null) return;
+    const delta = start - end;
+    if (Math.abs(delta) > 40) {
+      if (delta > 0) goNext();
+      else goPrev();
+    }
+  };
+
   return (
     <div
-      className="relative overflow-hidden rounded-3xl border border-border-pure bg-sage-mist shadow-xl"
+      className="relative overflow-hidden rounded-3xl border border-border-pure bg-sage-mist shadow-xl touch-pan-y"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
       aria-roledescription="carousel"
       aria-label="Loving Hands Charitable Trust highlight banners"
     >
@@ -80,7 +100,7 @@ export function HeroBannerCarousel() {
           <Link
             key={slide.id}
             href={slide.href}
-            className="group relative block h-[320px] w-full shrink-0 overflow-hidden sm:h-[390px] lg:h-[420px]"
+            className="group relative block h-[270px] w-full shrink-0 overflow-hidden sm:h-[380px] lg:h-[420px]"
           >
             <Image
               src={slide.image}
@@ -90,14 +110,13 @@ export function HeroBannerCarousel() {
               sizes="(max-width: 1024px) 100vw, 50vw"
               className={`photo-grade object-cover transition-transform duration-700 group-hover:scale-[1.04] ${slide.imageClass}`}
             />
-            {/* Clean bottom scrim for crisp white title contrast */}
-            <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-emerald-deep/90 via-emerald-deep/45 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-emerald-deep/92 via-emerald-deep/45 to-transparent sm:h-44" />
 
-            <div className="absolute inset-x-5 bottom-14 sm:inset-x-6 sm:bottom-16">
-              <span className="inline-block rounded-full bg-white/95 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-brand shadow-2xs">
+            <div className="absolute inset-x-4 bottom-12 sm:inset-x-6 sm:bottom-16">
+              <span className="inline-block rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-brand shadow-2xs sm:px-3 sm:py-1">
                 {slide.tag}
               </span>
-              <h2 className="mt-2 font-serif-display text-lg font-bold text-white drop-shadow-sm sm:text-2xl">
+              <h2 className="mt-1.5 font-serif-display text-base font-bold leading-snug text-white drop-shadow-sm sm:mt-2 sm:text-2xl">
                 {slide.title}
               </h2>
             </div>
@@ -106,7 +125,7 @@ export function HeroBannerCarousel() {
       </div>
 
       {/* Bottom Bar: Slide Dots Left + Sleek Prev/Counter/Next Controls Right */}
-      <div className="absolute inset-x-5 bottom-4 z-20 flex items-center justify-between sm:inset-x-6">
+      <div className="absolute inset-x-4 bottom-3 z-20 flex items-center justify-between sm:inset-x-6 sm:bottom-4">
         <div className="flex items-center gap-2">
           {BANNER_SLIDES.map((slide, idx) => (
             <button
@@ -117,7 +136,7 @@ export function HeroBannerCarousel() {
               aria-current={idx === activeIndex}
               className={`h-2 rounded-full transition-all duration-300 ${
                 idx === activeIndex
-                  ? "w-7 bg-white"
+                  ? "w-6 bg-white sm:w-7"
                   : "w-2 bg-white/45 hover:bg-white/80"
               }`}
             />

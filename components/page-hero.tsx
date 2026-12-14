@@ -25,10 +25,10 @@ export function PageHero({
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-16 lg:px-8">
         <nav
           aria-label="Breadcrumb"
-          className="mb-4 flex items-center gap-1.5 text-xs font-medium text-slate-500"
+          className="mb-3 flex items-center gap-1.5 text-xs font-medium text-slate-500 sm:mb-4"
         >
           <Link href="/" className="transition hover:text-emerald-brand">
             Home
@@ -38,15 +38,15 @@ export function PageHero({
         </nav>
 
         {eyebrow && (
-          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-sage-tint bg-white px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-brand shadow-2xs">
+          <span className="mb-2.5 inline-flex items-center gap-2 rounded-full border border-sage-tint bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-brand shadow-2xs sm:mb-3 sm:px-3.5 sm:text-[11px] sm:tracking-[0.18em]">
             <span className="h-1.5 w-1.5 rounded-full bg-coral" />
             {eyebrow}
           </span>
         )}
-        <h1 className="font-serif-display text-3xl font-bold tracking-tight text-emerald-deep sm:text-4xl lg:text-5xl">
+        <h1 className="font-serif-display text-2xl font-bold tracking-tight text-emerald-deep sm:text-4xl lg:text-5xl">
           {title}
         </h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+        <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-600 sm:mt-3 sm:text-lg">
           {subtitle}
         </p>
       </div>

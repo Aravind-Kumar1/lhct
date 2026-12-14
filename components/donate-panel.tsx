@@ -112,17 +112,17 @@ export function DonatePanel() {
   const [selectedCause, setSelectedCause] = useState(CAUSES[0].id);
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8 sm:space-y-12">
       {/* 1. Featured Giving Hub: QR Left + Bank Transfer Right (Equal Height) */}
       <Reveal>
-        <div className="grid items-stretch gap-8 overflow-hidden rounded-[2rem] border border-sage-tint bg-gradient-to-br from-sage-mist/80 via-white to-sage-mist/40 p-6 shadow-md sm:p-10 lg:grid-cols-12">
+        <div className="grid items-stretch gap-6 overflow-hidden rounded-3xl border border-sage-tint bg-gradient-to-br from-sage-mist/80 via-white to-sage-mist/40 p-4 shadow-md sm:gap-8 sm:rounded-[2rem] sm:p-10 lg:grid-cols-12">
           {/* Left: Official QR Card */}
-          <div className="lg:col-span-5 flex h-full flex-col items-center justify-center rounded-3xl border border-border-pure bg-white p-6 text-center shadow-sm">
+          <div className="lg:col-span-5 flex h-full flex-col items-center justify-center rounded-2xl border border-border-pure bg-white p-5 text-center shadow-sm sm:rounded-3xl sm:p-6">
             <div className="inline-flex items-center gap-2 rounded-full bg-sage-mist px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-brand">
               <QrCode className="h-3.5 w-3.5 text-coral" />
               <span>Scan &amp; Pay via UPI</span>
             </div>
-            <div className="mt-4 w-full max-w-[260px] overflow-hidden rounded-2xl border border-border-pure bg-white p-2">
+            <div className="mt-4 w-full max-w-[220px] overflow-hidden rounded-2xl border border-border-pure bg-white p-2 sm:max-w-[260px]">
               <Image
                 src={TRUST_INFO.bankDetails.qrImage}
                 alt="Loving Hands Charitable Trust Official Donation QR Code"
@@ -210,7 +210,7 @@ export function DonatePanel() {
             </h2>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {CAUSES.map((cause) => {
               const active = selectedCause === cause.id;
               return (
@@ -218,26 +218,26 @@ export function DonatePanel() {
                   key={cause.id}
                   type="button"
                   onClick={() => setSelectedCause(cause.id)}
-                  className={`flex h-full flex-col justify-between rounded-3xl border p-5 text-left transition-all duration-200 hover:-translate-y-0.5 ${
+                  className={`flex h-full flex-col justify-between rounded-2xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5 sm:rounded-3xl sm:p-5 ${
                     active
                       ? "border-emerald-brand bg-sage-mist shadow-sm ring-1 ring-emerald-brand"
                       : "border-border-pure bg-white hover:bg-sage-mist/40"
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-serif-display text-base font-bold text-emerald-deep">
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="font-serif-display text-sm font-bold leading-snug text-emerald-deep sm:text-base">
                         {cause.title}
                       </span>
                       <span
-                        className={`h-4 w-4 shrink-0 rounded-full border-2 ${
+                        className={`mt-0.5 h-3.5 w-3.5 shrink-0 rounded-full border-2 sm:h-4 sm:w-4 ${
                           active
                             ? "border-emerald-brand bg-coral"
                             : "border-slate-300 bg-white"
                         }`}
                       />
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                    <p className="mt-1.5 text-[11px] leading-relaxed text-slate-600 sm:mt-2 sm:text-xs">
                       {cause.description}
                     </p>
                   </div>

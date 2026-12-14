@@ -69,9 +69,9 @@ export function ImpactSelector() {
   const SelectedIcon = selected.icon;
 
   return (
-    <div className="grid items-stretch gap-6 lg:grid-cols-12">
-      {/* Left: 4 Interactive Amount / Cause Cards */}
-      <div className="lg:col-span-7 grid gap-3.5 sm:grid-cols-2">
+    <div className="grid items-stretch gap-5 sm:gap-6 lg:grid-cols-12">
+      {/* Left: 4 Interactive Amount / Cause Cards (2x2 on mobile too) */}
+      <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-3.5">
         {TIERS.map((tier) => {
           const active = tier.id === activeId;
           const Icon = tier.icon;
@@ -80,25 +80,25 @@ export function ImpactSelector() {
               key={tier.id}
               type="button"
               onClick={() => setActiveId(tier.id)}
-              className={`group flex flex-col justify-between rounded-3xl border p-5 text-left transition-all duration-200 ${
+              className={`group flex flex-col justify-between rounded-2xl border p-4 text-left transition-all duration-200 sm:rounded-3xl sm:p-5 ${
                 active
                   ? "border-emerald-brand bg-emerald-deep text-white shadow-lg -translate-y-0.5"
                   : "border-border-pure bg-white text-emerald-deep hover:border-emerald-brand/40 hover:bg-sage-mist/50"
               }`}
             >
               <div>
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <span
-                    className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl transition ${
+                    className={`inline-flex h-9 w-9 items-center justify-center rounded-xl transition sm:h-10 sm:w-10 sm:rounded-2xl ${
                       active
                         ? "bg-white/15 text-white"
                         : "bg-sage-mist text-emerald-brand"
                     }`}
                   >
-                    <Icon className="h-5 w-5" />
+                    <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                   </span>
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                    className={`rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider sm:px-2.5 sm:text-[10px] ${
                       active
                         ? "bg-coral text-white"
                         : "bg-sage-mist text-emerald-brand"
@@ -109,14 +109,14 @@ export function ImpactSelector() {
                 </div>
 
                 <p
-                  className={`mt-4 font-serif-display text-2xl font-bold ${
+                  className={`mt-3 font-serif-display text-xl font-bold sm:mt-4 sm:text-2xl ${
                     active ? "text-white" : "text-emerald-deep"
                   }`}
                 >
                   {tier.amount}
                 </p>
                 <p
-                  className={`mt-1 text-sm font-semibold ${
+                  className={`mt-1 text-xs font-semibold leading-snug sm:text-sm ${
                     active ? "text-sage-tint" : "text-slate-700"
                   }`}
                 >
@@ -129,7 +129,10 @@ export function ImpactSelector() {
       </div>
 
       {/* Right: Live Selected Impact Breakdown Panel */}
-      <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-sage-tint bg-sage-mist/70 p-6 sm:p-8">
+      <div
+        key={selected.id}
+        className="animate-hero-in lg:col-span-5 flex flex-col justify-between rounded-3xl border border-sage-tint bg-sage-mist/70 p-5 sm:p-8"
+      >
         <div>
           <div className="flex items-center justify-between gap-3">
             <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-xs font-bold text-emerald-brand ring-1 ring-border-pure">

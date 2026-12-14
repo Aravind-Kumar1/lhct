@@ -89,9 +89,9 @@ export function PillarTabs() {
   const activeTab = PILLAR_TABS.find((t) => t.id === activeId) ?? PILLAR_TABS[0];
 
   return (
-    <div className="grid items-stretch gap-6 lg:grid-cols-12">
+    <div className="grid items-stretch gap-5 sm:gap-6 lg:grid-cols-12">
       {/* Left: Vertical Tab List */}
-      <div className="lg:col-span-5 flex flex-col justify-between gap-3">
+      <div className="lg:col-span-5 flex flex-col justify-between gap-2.5 sm:gap-3">
         {PILLAR_TABS.map((tab) => {
           const isSelected = tab.id === activeId;
           const Icon = tab.icon;
@@ -100,20 +100,20 @@ export function PillarTabs() {
               key={tab.id}
               type="button"
               onClick={() => setActiveId(tab.id)}
-              className={`group flex items-center gap-4 rounded-2xl border p-4 text-left transition-all duration-200 ${
+              className={`group flex items-center gap-3.5 rounded-2xl border p-3.5 text-left transition-all duration-200 sm:gap-4 sm:p-4 ${
                 isSelected
                   ? "border-emerald-brand bg-white shadow-md ring-1 ring-emerald-brand/20"
                   : "border-border-pure bg-white/60 hover:bg-white"
               }`}
             >
               <div
-                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition ${
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition sm:h-12 sm:w-12 sm:rounded-2xl ${
                   isSelected
                     ? "bg-emerald-brand text-white"
                     : "bg-sage-mist text-emerald-brand group-hover:bg-sage-tint"
                 }`}
               >
-                <Icon className="h-5 w-5" />
+                <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
 
               <div className="min-w-0 flex-1">
@@ -121,11 +121,11 @@ export function PillarTabs() {
                   <span className="font-mono text-xs font-bold text-coral">
                     {tab.number}
                   </span>
-                  <span className="text-[11px] font-semibold text-slate-500">
+                  <span className="truncate text-[11px] font-semibold text-slate-500">
                     {tab.subtitle}
                   </span>
                 </div>
-                <p className="mt-0.5 truncate font-serif-display text-base font-bold text-emerald-deep">
+                <p className="mt-0.5 truncate font-serif-display text-sm font-bold text-emerald-deep sm:text-base">
                   {tab.label}
                 </p>
               </div>
@@ -143,8 +143,11 @@ export function PillarTabs() {
       </div>
 
       {/* Right: Active Pillar Detail Card */}
-      <div className="lg:col-span-7 overflow-hidden rounded-3xl border border-border-pure bg-white shadow-md grid sm:grid-cols-12">
-        <div className="relative min-h-[240px] sm:col-span-5 bg-sage-mist">
+      <div
+        key={activeTab.id}
+        className="animate-hero-in lg:col-span-7 overflow-hidden rounded-3xl border border-border-pure bg-white shadow-md grid sm:grid-cols-12"
+      >
+        <div className="relative h-52 sm:h-auto sm:min-h-[240px] sm:col-span-5 bg-sage-mist">
           <Image
             src={activeTab.image}
             alt={activeTab.label}
